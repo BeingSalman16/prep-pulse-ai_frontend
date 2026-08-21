@@ -1,0 +1,1732 @@
+// ============================================================
+// VARIABLES
+// ============================================================
+
+$bg-page: #0d1117;
+$bg-card: #161b22;
+$bg-panel: #1c2230;
+$bg-input: #1e2535;
+
+$border-color: #2a3348;
+$border-light: #343e54;
+
+$text-primary: #e6edf3;
+$text-muted: #7d8590;
+
+$accent: #ff2d78;
+$accent-alt: #ff6b9d;
+
+$info-bg: #1b2a4a;
+$info-border: #2d4a7a;
+
+$sidebar-width: 270px;
+
+$font-stack:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+
+
+// ============================================================
+// GLOBAL
+// ============================================================
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    background: $bg-page;
+
+    // Browser/page scroll disabled
+    overflow: hidden !important;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    background: $bg-page;
+    color: $text-primary;
+
+    font-family: $font-stack;
+
+    // Browser/page scroll disabled
+    overflow: hidden !important;
+}
+
+#root {
+    width: 100%;
+    height: 100dvh;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden !important;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+textarea {
+    max-width: 100%;
+}
+
+
+// ============================================================
+// HOME PAGE
+// ============================================================
+
+.home-page {
+    position: relative;
+
+    width: 100%;
+    height: 100dvh;
+
+    min-width: 1024px;
+    min-height: 0;
+
+    display: flex;
+
+    background: $bg-page;
+    color: $text-primary;
+
+    // Main page must never scroll
+    overflow: hidden !important;
+}
+
+
+// ============================================================
+// DESKTOP REQUIRED SCREEN
+// ============================================================
+
+.desktop-required-screen {
+    width: 100%;
+    height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 1.5rem;
+
+    background:
+        radial-gradient(
+            circle at top,
+            rgba($accent, 0.08),
+            transparent 40%
+        ),
+        $bg-page;
+
+    // No page scroll
+    overflow: hidden;
+}
+
+.desktop-required-card {
+    width: min(92vw, 520px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 2.5rem 2rem;
+
+    background:
+        linear-gradient(
+            180deg,
+            #181e27 0%,
+            #131820 100%
+        );
+
+    border: 1px solid $border-color;
+    border-radius: 1.25rem;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+
+    text-align: center;
+}
+
+.desktop-required-icon {
+    width: 76px;
+    height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 1.25rem;
+
+    background: rgba($accent, 0.08);
+
+    border: 1px solid rgba($accent, 0.2);
+    border-radius: 1rem;
+
+    color: $accent;
+
+    box-shadow:
+        0 0 35px rgba($accent, 0.08);
+}
+
+.desktop-required-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 0.9rem;
+
+    padding: 0.3rem 0.7rem;
+
+    background: rgba($accent, 0.08);
+
+    border: 1px solid rgba($accent, 0.2);
+    border-radius: 999px;
+
+    color: #ff8bb5;
+
+    font-size: 0.62rem;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+}
+
+.desktop-required-card h1 {
+    margin: 0;
+
+    color: $text-primary;
+
+    font-size: clamp(1.35rem, 4vw, 1.8rem);
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+.desktop-required-card > p {
+    max-width: 430px;
+
+    margin: 0.85rem 0 0;
+
+    color: $text-muted;
+
+    font-size: 0.85rem;
+    line-height: 1.65;
+}
+
+.desktop-required-divider {
+    width: 100%;
+    height: 1px;
+
+    margin: 1.5rem 0;
+
+    background: $border-color;
+}
+
+.desktop-required-info {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.7rem;
+}
+
+.desktop-required-info__item {
+    display: flex;
+    align-items: center;
+
+    gap: 0.65rem;
+
+    padding: 0.75rem 0.85rem;
+
+    background: rgba(255, 255, 255, 0.02);
+
+    border: 1px solid rgba($border-color, 0.75);
+    border-radius: 0.55rem;
+
+    color: $text-muted;
+
+    font-size: 0.75rem;
+
+    text-align: left;
+}
+
+.desktop-required-info__item svg {
+    flex-shrink: 0;
+
+    color: $accent;
+}
+
+.desktop-required-info__item strong {
+    color: $text-primary;
+}
+
+
+// ============================================================
+// SIDEBAR
+// ============================================================
+
+.reports-sidebar {
+    position: relative;
+
+    width: $sidebar-width;
+    min-width: $sidebar-width;
+
+    height: 100dvh;
+
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 1.25rem 0.75rem;
+
+    background:
+        linear-gradient(
+            180deg,
+            #11161d 0%,
+            #10151c 100%
+        );
+
+    border-right: 1px solid $border-color;
+
+    // ========================================================
+    // ONLY SIDEBAR CAN SCROLL
+    // ========================================================
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #30394b transparent;
+
+    z-index: 10;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #30394b;
+        border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: #3d4960;
+    }
+}
+
+
+// ============================================================
+// SIDEBAR HEADER
+// ============================================================
+
+.sidebar-header {
+    width: 100%;
+
+    min-height: 38px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0.15rem 0.4rem 1rem;
+
+    flex-shrink: 0;
+}
+
+.sidebar-title-wrapper {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 0.55rem;
+}
+
+.sidebar-title-icon {
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: $accent;
+
+    background: rgba($accent, 0.08);
+
+    border: 1px solid rgba($accent, 0.18);
+
+    border-radius: 0.5rem;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+
+    color: $text-primary;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+// ============================================================
+// NEW INTERVIEW BUTTON
+// ============================================================
+
+.new-interview-btn {
+    width: 100%;
+    min-height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.5rem;
+
+    padding: 0.7rem 0.8rem;
+
+    background: transparent;
+
+    border: 1px solid $border-color;
+    border-radius: 0.55rem;
+
+    color: $text-primary;
+
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s,
+        border-color 0.2s,
+        transform 0.1s;
+
+    &:hover {
+        background: $bg-panel;
+        border-color: $border-light;
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+.new-interview-btn__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: $accent;
+}
+
+
+// ============================================================
+// SIDEBAR REPORTS
+// ============================================================
+
+.sidebar-reports {
+    margin-top: 1.5rem;
+
+    min-width: 0;
+
+    // Do NOT add overflow here.
+    // Parent sidebar handles scrolling.
+    overflow: visible;
+}
+
+.sidebar-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 0.5rem;
+
+    padding: 0 0.65rem;
+
+    margin-bottom: 0.6rem;
+}
+
+.sidebar-section-title h3 {
+    margin: 0;
+
+    color: $text-muted;
+
+    font-size: 0.67rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.report-count {
+    min-width: 20px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 0.3rem;
+
+    background: rgba($accent, 0.1);
+
+    border: 1px solid rgba($accent, 0.2);
+
+    border-radius: 999px;
+
+    color: $accent;
+
+    font-size: 0.62rem;
+    font-weight: 700;
+}
+
+
+// ============================================================
+// REPORT LIST
+// ============================================================
+
+.reports-list {
+    width: 100%;
+
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.2rem;
+
+    // Let the sidebar handle scrolling
+    overflow: visible;
+}
+
+
+// ============================================================
+// REPORT ITEM
+// ============================================================
+
+.report-item {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 0.6rem;
+
+    padding: 0.65rem;
+
+    border: 1px solid transparent;
+    border-radius: 0.55rem;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s,
+        border-color 0.2s;
+
+    &:hover {
+        background: $bg-panel;
+
+        border-color: rgba($border-color, 0.75);
+
+        .report-item__arrow {
+            opacity: 1;
+
+            transform: translateX(0);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid rgba($accent, 0.5);
+
+        outline-offset: 2px;
+    }
+}
+
+.report-item__icon {
+    width: 30px;
+    height: 30px;
+
+    min-width: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: $bg-input;
+
+    border: 1px solid $border-color;
+
+    border-radius: 0.4rem;
+
+    color: $text-muted;
+
+    flex-shrink: 0;
+}
+
+.report-item__content {
+    min-width: 0;
+
+    flex: 1;
+
+    overflow: hidden;
+
+    h4 {
+        margin: 0;
+
+        color: $text-primary;
+
+        font-size: 0.77rem;
+        font-weight: 600;
+
+        white-space: nowrap;
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+    }
+
+    span {
+        display: block;
+
+        margin-top: 0.2rem;
+
+        color: $text-muted;
+
+        font-size: 0.65rem;
+
+        white-space: nowrap;
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+    }
+}
+
+.report-item__arrow {
+    flex-shrink: 0;
+
+    color: $text-muted;
+
+    opacity: 0;
+
+    transform: translateX(-4px);
+
+    transition:
+        opacity 0.2s,
+        transform 0.2s;
+}
+
+
+// ============================================================
+// EMPTY REPORTS
+// ============================================================
+
+.no-reports {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 2rem 1rem;
+
+    text-align: center;
+}
+
+.no-reports__icon {
+    width: 42px;
+    height: 42px;
+
+    margin-bottom: 0.75rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: $bg-panel;
+
+    border: 1px solid $border-color;
+
+    border-radius: 0.6rem;
+
+    color: $text-muted;
+}
+
+.no-reports p {
+    margin: 0;
+
+    color: $text-primary;
+
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.no-reports span {
+    margin-top: 0.35rem;
+
+    color: $text-muted;
+
+    font-size: 0.68rem;
+
+    line-height: 1.5;
+}
+
+
+// ============================================================
+// MAIN CONTENT
+// ============================================================
+
+.home-main {
+    position: relative;
+
+    flex: 1;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding:
+        clamp(1.75rem, 4vw, 3rem)
+        clamp(1rem, 3vw, 2rem);
+
+    // Main content must never scroll
+    overflow: hidden !important;
+
+    overscroll-behavior: none;
+}
+
+
+// ============================================================
+// PAGE HEADER
+// ============================================================
+
+.page-header {
+    width: 100%;
+    max-width: 900px;
+
+    flex-shrink: 0;
+
+    text-align: center;
+
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.page-header__eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 0.45rem;
+
+    margin-bottom: 0.75rem;
+
+    padding: 0.3rem 0.65rem;
+
+    background: rgba($accent, 0.06);
+
+    border: 1px solid rgba($accent, 0.14);
+
+    border-radius: 999px;
+
+    color: #ff8bb5;
+
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.page-header__dot {
+    width: 6px;
+    height: 6px;
+
+    background: $accent;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px rgba($accent, 0.7);
+}
+
+.page-header h1 {
+    margin: 0 0 0.5rem;
+
+    color: $text-primary;
+
+    font-size: clamp(1.45rem, 3vw, 2.25rem);
+
+    font-weight: 700;
+
+    line-height: 1.25;
+}
+
+.highlight {
+    color: $accent;
+}
+
+.page-header p {
+    max-width: 600px;
+
+    margin: 0 auto;
+
+    color: $text-muted;
+
+    font-size: clamp(0.78rem, 1.5vw, 0.95rem);
+
+    line-height: 1.6;
+}
+
+
+// ============================================================
+// INTERVIEW CARD
+// ============================================================
+
+.interview-card {
+    width: 100%;
+
+    max-width: 1100px;
+
+    flex-shrink: 0;
+
+    background: $bg-card;
+
+    border: 1px solid $border-color;
+
+    border-radius: 1rem;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.18),
+        0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.interview-card__body {
+    width: 100%;
+
+    min-height: 520px;
+
+    height: 520px;
+
+    display: flex;
+
+    overflow: hidden;
+}
+
+.interview-card__footer {
+    width: 100%;
+
+    min-height: 68px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    padding: 1rem 1.5rem;
+
+    border-top: 1px solid $border-color;
+
+    background: rgba(255, 255, 255, 0.01);
+
+    .footer-info {
+        color: $text-muted;
+
+        font-size: 0.8rem;
+    }
+}
+
+
+// ============================================================
+// PANELS
+// ============================================================
+
+.panel {
+    flex: 1;
+
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 1rem;
+
+    padding: clamp(1rem, 2vw, 1.5rem);
+
+    overflow: hidden;
+
+    &__header {
+        width: 100%;
+
+        display: flex;
+        align-items: center;
+
+        gap: 0.5rem;
+
+        min-width: 0;
+
+        margin-bottom: 0.25rem;
+
+        flex-shrink: 0;
+
+        h2 {
+            min-width: 0;
+
+            flex: 1;
+
+            margin: 0;
+
+            color: $text-primary;
+
+            font-size: clamp(0.85rem, 1.5vw, 1rem);
+
+            font-weight: 600;
+
+            overflow-wrap: anywhere;
+        }
+    }
+
+    &__icon {
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        color: $accent;
+
+        flex-shrink: 0;
+    }
+
+    &__textarea {
+        width: 100%;
+
+        min-width: 0;
+
+        min-height: 0;
+
+        flex: 1;
+
+        background: $bg-input;
+
+        border: 1px solid $border-color;
+
+        border-radius: 0.5rem;
+
+        padding: 0.75rem 1rem 2.3rem;
+
+        color: $text-primary;
+
+        font-family: $font-stack;
+
+        font-size: 0.875rem;
+
+        line-height: 1.5;
+
+        resize: none;
+
+        outline: none;
+
+        // Textarea itself may scroll
+        overflow-y: auto;
+
+        overflow-x: hidden;
+
+        scrollbar-width: none;
+
+        transition:
+            border-color 0.2s,
+            box-shadow 0.2s;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        &::placeholder {
+            color: $text-muted;
+        }
+
+        &:focus {
+            border-color: $accent;
+
+            box-shadow:
+                0 0 0 2px rgba($accent, 0.08);
+        }
+
+        &--short {
+            flex: unset;
+
+            width: 100%;
+
+            height: 96px;
+
+            min-height: 96px;
+        }
+    }
+
+    &--left {
+        position: relative;
+    }
+
+    &--right {
+        gap: 0.75rem;
+    }
+}
+
+.panel-divider {
+    width: 1px;
+
+    flex-shrink: 0;
+
+    background: $border-color;
+}
+
+
+// ============================================================
+// TEXTAREA WRAPPER
+// ============================================================
+
+.textarea-wrapper {
+    position: relative;
+
+    width: 100%;
+
+    flex: 1;
+
+    min-height: 0;
+
+    display: flex;
+
+    overflow: hidden;
+}
+
+
+// ============================================================
+// CHARACTER COUNTER
+// ============================================================
+
+.char-counter {
+    position: absolute;
+
+    right: 0.75rem;
+
+    bottom: 0.6rem;
+
+    z-index: 2;
+
+    padding: 0.1rem 0.25rem;
+
+    background: rgba($bg-input, 0.9);
+
+    color: $text-muted;
+
+    font-size: 0.7rem;
+
+    line-height: 1.2;
+
+    pointer-events: none;
+}
+
+
+// ============================================================
+// BADGES
+// ============================================================
+
+.badge {
+    flex-shrink: 0;
+
+    padding: 0.15rem 0.5rem;
+
+    border-radius: 0.3rem;
+
+    font-size: 0.7rem;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.03em;
+
+    white-space: nowrap;
+
+    &--required,
+    &--best {
+        background: rgba($accent, 0.15);
+
+        color: $accent;
+
+        border: 1px solid rgba($accent, 0.3);
+    }
+}
+
+
+// ============================================================
+// SECTION LABEL
+// ============================================================
+
+.section-label {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 0.5rem;
+
+    margin-bottom: 0.25rem;
+
+    color: $text-primary;
+
+    font-size: 0.875rem;
+
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+
+// ============================================================
+// UPLOAD
+// ============================================================
+
+.upload-section {
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.5rem;
+
+    min-width: 0;
+}
+
+.dropzone {
+    width: 100%;
+
+    min-height: 170px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.35rem;
+
+    padding: 1.5rem 1rem;
+
+    text-align: center;
+
+    background: $bg-input;
+
+    border: 2px dashed $border-color;
+
+    border-radius: 0.6rem;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s,
+        background-color 0.2s;
+
+    overflow: hidden;
+
+    &:hover {
+        border-color: $accent;
+
+        background: rgba($accent, 0.05);
+    }
+
+    &__icon {
+        color: $accent;
+
+        margin-bottom: 0.25rem;
+
+        flex-shrink: 0;
+    }
+
+    &__title {
+        max-width: 100%;
+
+        margin: 0;
+
+        color: $text-primary;
+
+        font-size: 0.875rem;
+
+        font-weight: 500;
+
+        overflow-wrap: anywhere;
+    }
+
+    &__subtitle {
+        margin: 0;
+
+        color: $text-muted;
+
+        font-size: 0.75rem;
+    }
+}
+
+
+// ============================================================
+// OR DIVIDER
+// ============================================================
+
+.or-divider {
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.75rem;
+
+    color: $text-muted;
+
+    font-size: 0.75rem;
+
+    &::before,
+    &::after {
+        content: "";
+
+        flex: 1;
+
+        height: 1px;
+
+        background: $border-color;
+    }
+
+    span {
+        white-space: nowrap;
+
+        color: $text-muted;
+    }
+}
+
+
+// ============================================================
+// SELF DESCRIPTION
+// ============================================================
+
+.self-description {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.5rem;
+
+    min-width: 0;
+}
+
+
+// ============================================================
+// INFO BOX
+// ============================================================
+
+.info-box {
+    width: 100%;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 0.6rem;
+
+    // Increased vertical space so content doesn't get cut
+    min-height: 58px;
+
+    padding: 0.85rem 1rem;
+
+    background: $info-bg;
+
+    border: 1px solid $info-border;
+    border-radius: 0.5rem;
+
+    overflow: hidden;
+
+    &__icon {
+        flex-shrink: 0;
+
+        color: #4a90e2;
+
+        margin-top: 2px;
+    }
+
+    p {
+        margin: 0;
+
+        color: #8ab4f8;
+
+        font-size: 0.8rem;
+
+        line-height: 1.55;
+
+        overflow-wrap: anywhere;
+
+        word-break: normal;
+
+        strong {
+            color: $text-primary;
+        }
+    }
+}
+
+
+// ============================================================
+// GENERATE BUTTON
+// ============================================================
+
+.generate-btn {
+    min-height: 44px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.5rem;
+
+    padding: 0.75rem 1.5rem;
+
+    background:
+        linear-gradient(
+            135deg,
+            $accent 0%,
+            #d9165e 100%
+        );
+
+    color: #fff;
+
+    font-size: 0.9rem;
+
+    font-weight: 600;
+
+    border: none;
+
+    border-radius: 0.5rem;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        opacity 0.2s,
+        transform 0.1s,
+        box-shadow 0.2s;
+
+    &:hover {
+        opacity: 0.92;
+
+        box-shadow:
+            0 5px 18px rgba($accent, 0.25);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+
+        cursor: not-allowed;
+
+        box-shadow: none;
+    }
+}
+
+
+// ============================================================
+// LOADING SCREEN
+// ============================================================
+
+.loading-screen {
+    width: 100%;
+
+    height: 100dvh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 1rem;
+
+    background: $bg-page;
+
+    color: $text-primary;
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+.loading-content {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+.loading-spinner {
+    width: 38px;
+
+    height: 38px;
+
+    margin-bottom: 1rem;
+
+    border: 3px solid $border-color;
+
+    border-top-color: $accent;
+
+    border-radius: 50%;
+
+    animation: loadingSpin 0.8s linear infinite;
+}
+
+.loading-content h1 {
+    margin: 0;
+
+    color: $accent;
+
+    font-size: clamp(1rem, 3vw, 1.2rem);
+}
+
+.loading-content p {
+    margin: 0.5rem 0 0;
+
+    color: $text-muted;
+
+    font-size: 0.75rem;
+}
+
+@keyframes loadingSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+// ============================================================
+// LARGE DESKTOP
+// ============================================================
+
+@media (min-width: 1440px) {
+
+    .reports-sidebar {
+        width: 290px;
+
+        min-width: 290px;
+    }
+
+    .home-main {
+        padding-left: 2rem;
+
+        padding-right: 2rem;
+    }
+
+    .interview-card {
+        max-width: 1150px;
+    }
+
+    .page-header {
+        max-width: 1150px;
+    }
+
+    .panel {
+        padding: 1.75rem;
+    }
+}
+
+
+// ============================================================
+// LAPTOP
+// 1024px - 1199px
+// ============================================================
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+
+    .reports-sidebar {
+        width: 240px;
+
+        min-width: 240px;
+    }
+
+    .home-main {
+        padding:
+            1.5rem
+            1rem;
+
+        // Never scroll
+        overflow: hidden !important;
+    }
+
+    .interview-card {
+        max-width: 100%;
+    }
+
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .page-header p {
+        font-size: 0.82rem;
+    }
+
+    .panel {
+        padding: 1rem;
+    }
+
+    .panel__textarea {
+        font-size: 0.8rem;
+    }
+
+    .dropzone {
+        min-height: 150px;
+    }
+
+    .info-box p {
+        font-size: 0.72rem;
+    }
+
+    .generate-btn {
+        font-size: 0.82rem;
+
+        padding-left: 1rem;
+
+        padding-right: 1rem;
+    }
+}
+
+
+// ============================================================
+// BELOW 1024PX
+// ============================================================
+
+@media (max-width: 1023px) {
+
+    .home-page {
+        min-width: 0;
+
+        width: 100%;
+
+        height: 100dvh;
+
+        overflow: hidden !important;
+    }
+
+    .desktop-required-screen {
+        min-width: 0;
+
+        width: 100%;
+
+        height: 100dvh;
+
+        overflow: hidden !important;
+    }
+
+    .desktop-required-card {
+        max-height: calc(100dvh - 3rem);
+
+        overflow: hidden;
+    }
+
+    // Sidebar is not shown on the
+    // desktop-required screen.
+}
+
+
+// ============================================================
+// SMALL TABLET / MOBILE
+// ============================================================
+
+@media (max-width: 600px) {
+
+    .desktop-required-screen {
+        padding: 1rem;
+
+        overflow: hidden !important;
+    }
+
+    .desktop-required-card {
+        padding:
+            2rem
+            1.25rem;
+
+        border-radius: 1rem;
+
+        max-height: calc(100dvh - 2rem);
+
+        overflow: hidden;
+    }
+
+    .desktop-required-icon {
+        width: 68px;
+
+        height: 68px;
+
+        margin-bottom: 1rem;
+    }
+
+    .desktop-required-card h1 {
+        font-size: 1.3rem;
+    }
+
+    .desktop-required-card > p {
+        font-size: 0.78rem;
+    }
+
+    .desktop-required-info__item {
+        font-size: 0.68rem;
+    }
+}
+
+
+// ============================================================
+// VERY SMALL MOBILE
+// ============================================================
+
+@media (max-width: 360px) {
+
+    .desktop-required-screen {
+        padding: 0.75rem;
+
+        overflow: hidden !important;
+    }
+
+    .desktop-required-card {
+        padding:
+            1.5rem
+            1rem;
+
+        max-height: calc(100dvh - 1.5rem);
+
+        overflow: hidden;
+    }
+
+    .desktop-required-icon {
+        width: 60px;
+
+        height: 60px;
+    }
+
+    .desktop-required-card h1 {
+        font-size: 1.15rem;
+    }
+
+    .desktop-required-card > p {
+        font-size: 0.72rem;
+    }
+
+    .desktop-required-info__item {
+        padding: 0.65rem;
+
+        font-size: 0.62rem;
+    }
+}
+
+
+// ============================================================
+// FINAL SCROLL BEHAVIOUR
+// ============================================================
+//
+// IMPORTANT:
+// Only .reports-sidebar gets vertical scrolling.
+// Everything else remains fixed.
+//
+
+html,
+body,
+#root {
+    overflow: hidden !important;
+}
+
+.home-page {
+    overflow: hidden !important;
+}
+
+.home-main {
+    overflow: hidden !important;
+}
+
+// IMPORTANT:
+// DO NOT CHANGE THIS TO overflow: hidden
+.reports-sidebar {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    scrollbar-width: thin;
+    scrollbar-color: #30394b transparent;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #30394b;
+        border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: #3d4960;
+    }
+}

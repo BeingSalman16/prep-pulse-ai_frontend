@@ -1,0 +1,129 @@
+.button {
+    border: none;
+    outline: none;
+
+    padding-inline: 1.5rem;
+    padding-block: 0.75rem;
+
+    border-radius: 1rem;
+    cursor: pointer;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition:
+        background-color 0.3s ease-in-out,
+        transform 0.15s ease-in-out,
+        box-shadow 0.3s ease-in-out;
+
+    &.primary-button {
+        background-color: #e1034d;
+        color: white;
+
+        &:hover {
+            background-color: #c90245;
+            box-shadow: 0 6px 18px rgba(225, 3, 77, 0.25);
+        }
+    }
+
+    &:active {
+        transform: scale(0.9);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   768px - 1024px
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+    .button {
+        padding-inline: 1.25rem;
+        padding-block: 0.7rem;
+
+        font-size: 0.875rem;
+        border-radius: 0.85rem;
+    }
+}
+
+
+/* =========================================================
+   MOBILE TABLET
+   576px - 767px
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+    .button {
+        padding-inline: 1.1rem;
+        padding-block: 0.65rem;
+
+        font-size: 0.85rem;
+        border-radius: 0.75rem;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   400px - 575px
+   ========================================================= */
+
+@media (max-width: 575px) {
+
+    .button {
+        width: 100%;
+
+        padding-inline: 1rem;
+        padding-block: 0.7rem;
+
+        font-size: 0.85rem;
+        border-radius: 0.7rem;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   Below 400px
+   ========================================================= */
+
+@media (max-width: 399px) {
+
+    .button {
+        width: 100%;
+
+        padding-inline: 0.85rem;
+        padding-block: 0.65rem;
+
+        font-size: 0.8rem;
+        border-radius: 0.65rem;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL DEVICES
+   Below 320px
+   ========================================================= */
+
+@media (max-width: 319px) {
+
+    .button {
+        padding-inline: 0.7rem;
+        padding-block: 0.6rem;
+
+        font-size: 0.75rem;
+    }
+}

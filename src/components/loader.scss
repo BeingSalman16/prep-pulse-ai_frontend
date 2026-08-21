@@ -1,0 +1,516 @@
+// ============================================================
+// VARIABLES
+// ============================================================
+
+$loader-bg: #0d1117;
+$loader-card: #161b22;
+$loader-panel: #1c2230;
+
+$loader-border: #2a3348;
+
+$loader-text: #e6edf3;
+$loader-muted: #7d8590;
+
+$loader-accent: #ff2d78;
+$loader-accent-light: #ff6b9d;
+
+
+// ============================================================
+// MAIN LOADER
+// ============================================================
+
+.app-loader {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 1.5rem;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba($loader-accent, 0.08),
+            transparent 35%
+        ),
+        $loader-bg;
+
+    overflow: hidden;
+
+    z-index: 99999;
+}
+
+
+// ============================================================
+// SUBTLE BACKGROUND GLOW
+// ============================================================
+
+.app-loader::before {
+    content: "";
+
+    position: absolute;
+
+    width: 320px;
+    height: 320px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: rgba($loader-accent, 0.035);
+
+    border-radius: 50%;
+
+    filter: blur(60px);
+
+    pointer-events: none;
+}
+
+
+// ============================================================
+// LOADER CARD
+// ============================================================
+
+.app-loader__card {
+    position: relative;
+
+    width: min(92vw, 430px);
+
+    min-height: 260px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 2.25rem 2rem;
+
+    background:
+        linear-gradient(
+            180deg,
+            #181e27 0%,
+            #131820 100%
+        );
+
+    border: 1px solid $loader-border;
+
+    border-radius: 1rem;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+
+    text-align: center;
+
+    animation: loaderCardIn 0.35s ease-out;
+}
+
+
+// ============================================================
+// ICON WRAPPER
+// ============================================================
+
+.app-loader__icon-wrapper {
+    position: relative;
+
+    width: 76px;
+    height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 1.5rem;
+}
+
+
+// ============================================================
+// OUTER RING
+// ============================================================
+
+.app-loader__ring {
+    position: absolute;
+
+    inset: 0;
+
+    border: 2px solid rgba($loader-border, 0.8);
+
+    border-top-color: $loader-accent;
+
+    border-right-color: $loader-accent-light;
+
+    border-radius: 50%;
+
+    animation: loaderRotate 1s linear infinite;
+
+    box-shadow:
+        0 0 20px rgba($loader-accent, 0.08);
+}
+
+
+// ============================================================
+// INNER RING
+// ============================================================
+
+.app-loader__ring::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 7px;
+
+    border: 1px solid rgba($loader-accent, 0.18);
+
+    border-bottom-color: $loader-accent;
+
+    border-radius: 50%;
+
+    animation: loaderRotateReverse 1.6s linear infinite;
+}
+
+
+// ============================================================
+// CENTER LOGO
+// ============================================================
+
+.app-loader__logo {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba($loader-accent, 0.08);
+
+    border: 1px solid rgba($loader-accent, 0.2);
+
+    border-radius: 0.65rem;
+
+    color: $loader-accent;
+
+    box-shadow:
+        0 0 25px rgba($loader-accent, 0.08);
+
+    animation: loaderPulse 1.8s ease-in-out infinite;
+}
+
+
+// ============================================================
+// CENTER SYMBOL
+// ============================================================
+
+.app-loader__logo span {
+    position: relative;
+
+    width: 13px;
+    height: 13px;
+
+    display: block;
+
+    border: 2px solid $loader-accent;
+
+    border-radius: 50%;
+}
+
+
+// Small center point
+
+.app-loader__logo span::after {
+    content: "";
+
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: $loader-accent;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px rgba($loader-accent, 0.8);
+}
+
+
+// ============================================================
+// CONTENT
+// ============================================================
+
+.app-loader__content {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+// ============================================================
+// TITLE
+// ============================================================
+
+.app-loader__content h2 {
+    margin: 0;
+
+    color: $loader-text;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+
+// ============================================================
+// MESSAGE
+// ============================================================
+
+.app-loader__content p {
+    max-width: 340px;
+
+    margin: 0.5rem auto 0;
+
+    color: $loader-muted;
+
+    font-size: 0.75rem;
+
+    line-height: 1.55;
+}
+
+
+// ============================================================
+// LOADING DOTS
+// ============================================================
+
+.app-loader__dots {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    margin-top: 1rem;
+}
+
+
+.app-loader__dots span {
+    width: 5px;
+    height: 5px;
+
+    background: $loader-accent;
+
+    border-radius: 50%;
+
+    opacity: 0.35;
+
+    animation: loaderDots 1.2s ease-in-out infinite;
+}
+
+
+.app-loader__dots span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+
+.app-loader__dots span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+
+// ============================================================
+// ANIMATIONS
+// ============================================================
+
+@keyframes loaderRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+@keyframes loaderRotateReverse {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+
+@keyframes loaderPulse {
+    0%,
+    100% {
+        transform: scale(1);
+
+        box-shadow:
+            0 0 20px rgba($loader-accent, 0.05);
+    }
+
+    50% {
+        transform: scale(1.05);
+
+        box-shadow:
+            0 0 30px rgba($loader-accent, 0.12);
+    }
+}
+
+
+@keyframes loaderDots {
+    0%,
+    100% {
+        opacity: 0.25;
+
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+
+        transform: translateY(-3px);
+    }
+}
+
+
+@keyframes loaderCardIn {
+    from {
+        opacity: 0;
+
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+// ============================================================
+// TABLET
+// ============================================================
+
+@media (max-width: 768px) {
+    .app-loader {
+        padding: 1rem;
+    }
+
+    .app-loader__card {
+        min-height: 240px;
+
+        padding: 2rem 1.5rem;
+
+        border-radius: 0.9rem;
+    }
+
+    .app-loader__icon-wrapper {
+        width: 68px;
+        height: 68px;
+
+        margin-bottom: 1.25rem;
+    }
+
+    .app-loader__logo {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+
+// ============================================================
+// MOBILE
+// ============================================================
+
+@media (max-width: 480px) {
+    .app-loader__card {
+        width: min(94vw, 380px);
+
+        min-height: 220px;
+
+        padding: 1.75rem 1.25rem;
+    }
+
+    .app-loader__icon-wrapper {
+        width: 62px;
+        height: 62px;
+
+        margin-bottom: 1.1rem;
+    }
+
+    .app-loader__logo {
+        width: 35px;
+        height: 35px;
+    }
+
+    .app-loader__content h2 {
+        font-size: 0.92rem;
+    }
+
+    .app-loader__content p {
+        max-width: 290px;
+
+        font-size: 0.7rem;
+    }
+}
+
+
+// ============================================================
+// VERY SMALL MOBILE
+// ============================================================
+
+@media (max-width: 360px) {
+    .app-loader__card {
+        min-height: 205px;
+
+        padding: 1.5rem 1rem;
+    }
+
+    .app-loader__icon-wrapper {
+        width: 56px;
+        height: 56px;
+
+        margin-bottom: 1rem;
+    }
+
+    .app-loader__content h2 {
+        font-size: 0.88rem;
+    }
+
+    .app-loader__content p {
+        font-size: 0.68rem;
+    }
+}
+
+
+// ============================================================
+// REDUCE MOTION
+// ============================================================
+
+@media (prefers-reduced-motion: reduce) {
+    .app-loader__ring,
+    .app-loader__ring::before,
+    .app-loader__logo,
+    .app-loader__dots span,
+    .app-loader__card {
+        animation: none;
+    }
+}
